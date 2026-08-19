@@ -1,4 +1,4 @@
-import "./style.css";
+import './style.css';
 
 async function fetchData(cityName) {
   const response = await fetch(
