@@ -1,5 +1,9 @@
 const path = require('path');
+const webpack = require('webpack');
+const dotenv = require('dotenv');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+const env = dotenv.config().parsed;
 
 module.exports = {
   mode: 'development',
@@ -26,6 +30,10 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: './src/template.html',
     }),
+
+    new webpack.DefinePlugin({
+      VISUAL_CROSSING_API_KEY: JSON.stringify(env.VISUAL_CROSSING_API_KEY),
+    }),
   ],
 
   module: {
@@ -33,6 +41,10 @@ module.exports = {
       {
         test: /\.css$/i,
         use: ['style-loader', 'css-loader'],
+      },
+      {
+        test: /\.svg$/i,
+        type: 'asset/resource',
       },
     ],
   },
