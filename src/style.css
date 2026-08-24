@@ -362,7 +362,6 @@ main {
   color: #163b50;
 }
 
-
 /* TOGGLE SWITCH */
 
 .switch {
@@ -373,7 +372,6 @@ main {
   height: 24px;
 }
 
-
 /* HIDE DEFAULT CHECKBOX */
 
 .switch input {
@@ -381,7 +379,6 @@ main {
   width: 0;
   height: 0;
 }
-
 
 /* SLIDER */
 
@@ -398,11 +395,10 @@ main {
   transition: 0.3s;
 }
 
-
 /* SLIDER KNOB */
 
 .slider::before {
-  content: "";
+  content: '';
 
   position: absolute;
 
@@ -419,16 +415,50 @@ main {
   transition: 0.3s;
 }
 
-
 /* CHECKED STATE */
 
 .switch input:checked + .slider {
   background-color: #163b50;
 }
 
-
 /* MOVE KNOB */
 
 .switch input:checked + .slider::before {
   transform: translateX(22px);
+}
+
+#error-modal {
+  width: 400px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+#error-modal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.error-modal-content {
+  padding: 30px;
+  text-align: center;
+}
+
+.error-modal-content h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+}
+
+.error-modal-content p {
+  margin: 0 0 25px;
+  font-size: 16px;
+}
+
+#error-modal button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
 }
