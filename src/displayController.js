@@ -13,6 +13,9 @@ function DisplayController() {
   const logo = document.querySelector('img');
   logo.src = img;
 
+  const toggle = document.querySelector('#temperature-toggle');
+  let unit = "Fahrenheit"
+
   function addEventListeners() {
     button.addEventListener('click', async () => {
       if (input.value === '') {
@@ -30,6 +33,39 @@ function DisplayController() {
         input.value = '';
       }
     });
+
+    toggle.addEventListener('change', () => {
+      if(unit === 'Fahrenheit'){
+        unit = 'Celsius'
+      }else{
+        unit = 'Fahrenheit'
+      }
+
+      formatTemperature();
+    })
+  }
+
+  function celsiusToFahrenheit(celsius) {
+    return Number(((celsius * 9 / 5) + 32).toFixed(1));
+  }
+
+  function fahrenheitToCelsius(fahrenheit) {
+    return Number(((fahrenheit - 32) * 5 / 9).toFixed(1));
+  }
+
+  function formatTemperature(){
+    const temperatureFields = document.querySelectorAll('.forecast-temperature, #temperature');
+    
+    temperatureFields.forEach(temperatureField => {
+      const previousTemperature = temperatureField.textContent;
+      const previousValue = parseFloat(previousTemperature);
+
+      if(unit === 'Fahrenheit'){
+        temperatureField.textContent = `${celsiusToFahrenheit(previousValue)}°F`
+      }else{
+        temperatureField.textContent = `${fahrenheitToCelsius(previousValue)}°C`
+      }
+    })
   }
 
   function refresh() {
@@ -47,7 +83,6 @@ function DisplayController() {
         `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cityName}?unitGroup=us&key=${VISUAL_CROSSING_API_KEY}&contentType=json`
       );
       data = await response.json();
-      console.log(data);
     } catch (error) {
       throw new Error(error);
     }
@@ -129,8 +164,8 @@ function DisplayController() {
     main.appendChild(forecastSection);
 
     const forecastGrid = forecastSection.querySelector('#forecast-grid');
-    for (let i = 1; i < days.length; i++) {
-      let weekDay = days[i].getWeekDay();
+    for (let i = 1; i < days.length - 5; i++) {
+      let weekDay = i != 1 ? days[i].getWeekDay() : 'Tomorrow';
       condition = days[i].getCondition();
       temperature = days[i].getTemperature();
 
@@ -139,7 +174,7 @@ function DisplayController() {
       forecastCard.innerHTML = `
                 <h3>${weekDay}</h3>
                 <p class="forecast-condition">${condition}</p>
-                <p class="forecast-temp">${temperature}°F</p>
+                <p class="forecast-temperature">${temperature}°F</p>
             `;
       forecastGrid.appendChild(forecastCard);
     }

@@ -346,3 +346,89 @@ main {
 
   color: #163b50;
 }
+
+/* TEMPERATURE UNIT TOGGLE */
+
+.temperature-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  margin: 15px 30px 0 0;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: #163b50;
+}
+
+
+/* TOGGLE SWITCH */
+
+.switch {
+  position: relative;
+  display: inline-block;
+
+  width: 46px;
+  height: 24px;
+}
+
+
+/* HIDE DEFAULT CHECKBOX */
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+
+/* SLIDER */
+
+.slider {
+  position: absolute;
+  inset: 0;
+
+  cursor: pointer;
+
+  background-color: #b8c8d1;
+
+  border-radius: 24px;
+
+  transition: 0.3s;
+}
+
+
+/* SLIDER KNOB */
+
+.slider::before {
+  content: "";
+
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  left: 3px;
+  top: 3px;
+
+  background-color: white;
+
+  border-radius: 50%;
+
+  transition: 0.3s;
+}
+
+
+/* CHECKED STATE */
+
+.switch input:checked + .slider {
+  background-color: #163b50;
+}
+
+
+/* MOVE KNOB */
+
+.switch input:checked + .slider::before {
+  transform: translateX(22px);
+}

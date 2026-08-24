@@ -35,7 +35,7 @@ function AppController() {
   return {
     addDay,
     getDays,
-    resetDays
+    resetDays,
   };
 }
 
