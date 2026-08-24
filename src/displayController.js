@@ -2,152 +2,160 @@ import AppController from './appController';
 import img from './assets/weatherIcon.svg';
 
 function DisplayController() {
-  // --------------------------------------------------
+  // ==================================================
   // DOM ELEMENTS
-  // --------------------------------------------------
+  // ==================================================
 
+  // Search form elements
   const input = document.querySelector('input');
   const searchButton = document.querySelector('#search-form > button');
+
+  // Main page elements
   const main = document.querySelector('main');
   const logo = document.querySelector('img');
+
+  // Temperature unit toggle
   const toggle = document.querySelector('#temperature-toggle');
+
+  // Error modal elements
   const errorModal = document.querySelector('#error-modal');
-  const closeErrorModalButton = document.querySelector('#close-error-modal');
+  const closeErrorModalButton = document.querySelector(
+    '#close-error-modal'
+  );
+
+  // Loading overlay
+  const loader = document.querySelector('#loader');
 
   // Set the weather app logo
   logo.src = img;
 
-  // --------------------------------------------------
-  // APPLICATION STATE
-  // --------------------------------------------------
 
+  // ==================================================
+  // APPLICATION STATE
+  // ==================================================
+
+  // Stores the raw response received from the API
   let data = null;
+
+  // Stores the AppController instance responsible
+  // for managing Day objects
   let appController = null;
+
+  // Stores the name of the currently searched city
   let cityName = '';
 
   // Fahrenheit is the default temperature unit
   let unit = 'Fahrenheit';
 
-  // --------------------------------------------------
-  // TEMPERATURE CONVERSION
-  // --------------------------------------------------
 
-  // Convert Celsius to Fahrenheit and round to one decimal place
+  // ==================================================
+  // TEMPERATURE CONVERSION
+  // ==================================================
+
+  // Convert Celsius to Fahrenheit and round the
+  // result to a maximum of one decimal place.
   function celsiusToFahrenheit(celsius) {
     return Number(((celsius * 9) / 5 + 32).toFixed(1));
   }
 
-  // Convert Fahrenheit to Celsius and round to one decimal place
+  // Convert Fahrenheit to Celsius and round the
+  // result to a maximum of one decimal place.
   function fahrenheitToCelsius(fahrenheit) {
     return Number((((fahrenheit - 32) * 5) / 9).toFixed(1));
   }
 
-  // --------------------------------------------------
-  // TEMPERATURE FORMATTING
-  // --------------------------------------------------
 
-  // Convert all currently displayed temperatures
-  // whenever the user changes the temperature unit.
+  // ==================================================
+  // LOADER
+  // ==================================================
+
+  // Display the loading overlay while the API request
+  // is being processed.
+  function showLoader() {
+    loader.classList.add('active');
+  }
+
+  // Hide the loading overlay once the API request
+  // has finished.
+  function hideLoader() {
+    loader.classList.remove('active');
+  }
+
+
+  // ==================================================
+  // TEMPERATURE FORMATTING
+  // ==================================================
+
+  // Convert all temperatures currently displayed on
+  // the page when the user switches temperature units.
   function formatTemperature() {
     const temperatureFields = document.querySelectorAll(
       '.forecast-temperature, #temperature'
     );
 
     temperatureFields.forEach((temperatureField) => {
+      // Extract the numeric temperature from the
+      // existing text, e.g. "77°F" → 77.
       const previousTemperature = temperatureField.textContent;
       const previousValue = parseFloat(previousTemperature);
 
+      // Convert the displayed value based on the
+      // currently selected temperature unit.
       if (unit === 'Fahrenheit') {
-        temperatureField.textContent = `${celsiusToFahrenheit(previousValue)}°F`;
+        temperatureField.textContent =
+          `${celsiusToFahrenheit(previousValue)}°F`;
       } else {
-        temperatureField.textContent = `${fahrenheitToCelsius(previousValue)}°C`;
+        temperatureField.textContent =
+          `${fahrenheitToCelsius(previousValue)}°C`;
       }
     });
   }
 
-  // --------------------------------------------------
-  // EVENT HANDLERS
-  // --------------------------------------------------
 
-  function addEventListeners() {
-    // Fetch and display weather when the search form is submitted
-    searchButton.addEventListener('click', async () => {
-      if (input.value === '') {
-        return;
-      }
-
-      try {
-        // Remove the previous weather data
-        refresh();
-
-        // Fetch weather data for the searched city
-        await createDataObject(input.value);
-
-        // Store the fetched data inside AppController
-        createBackend();
-
-        // Render the weather data on the page
-        renderPage();
-      } catch {
-        errorModal.showModal();
-      } finally {
-        // Clear the search input after the request finishes
-        input.value = '';
-      }
-    });
-
-    // Toggle between Fahrenheit and Celsius
-    toggle.addEventListener('change', () => {
-      if (unit === 'Fahrenheit') {
-        unit = 'Celsius';
-      } else {
-        unit = 'Fahrenheit';
-      }
-
-      formatTemperature();
-    });
-
-    // Close the Error Modal
-    closeErrorModalButton.addEventListener('click', () => {
-      refresh()
-      errorModal.close();
-    })
-  }
-
-  // --------------------------------------------------
+  // ==================================================
   // DATA MANAGEMENT
-  // --------------------------------------------------
+  // ==================================================
 
-  // Clear the current weather display and reset stored days
+  // Clear all currently displayed weather information
+  // and reset the application state.
   function refresh() {
     cityName = '';
     data = null;
+
     appController.resetDays();
+
     main.innerHTML = '';
   }
 
-  // Fetch weather information for the searched city
+  // Fetch weather information for the specified city
+  // from the Visual Crossing Weather API.
   async function createDataObject(cityName) {
-    try {
-      const response = await fetch(
-        `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cityName}?unitGroup=us&key=${VISUAL_CROSSING_API_KEY}&contentType=json`
-      );
+    const response = await fetch(
+      `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cityName}?unitGroup=us&key=${VISUAL_CROSSING_API_KEY}&contentType=json`
+    );
 
-      data = await response.json();
-    } catch {
-      errorModal.showModal();
+    // fetch() only rejects on network-level failures.
+    // Check response.ok to catch HTTP errors such as
+    // 400, 404, or 500.
+    if (!response.ok) {
+      throw new Error('Failed to fetch weather data');
     }
+
+    // Convert the API response into a JavaScript object.
+    data = await response.json();
   }
 
-  // Convert the API response into Day objects
+  // Convert the raw API response into Day objects
   // managed by AppController.
   function createBackend() {
     if (data === null) {
       return;
     }
 
+    // Store the city name returned by the API.
     cityName = data.address;
 
+    // Create a Day object for every forecast day.
     data.days.forEach((day) => {
       const date = day.datetime;
       const temperature = day.temp;
@@ -167,31 +175,37 @@ function DisplayController() {
     });
   }
 
-  // --------------------------------------------------
-  // PAGE RENDERING
-  // --------------------------------------------------
 
-  // Render today's weather and the multi-day forecast
+  // ==================================================
+  // PAGE RENDERING
+  // ==================================================
+
+  // Render today's weather and the upcoming forecast
+  // using the data stored in AppController.
   function renderPage() {
-    if (data == null) {
+    if (data === null) {
       return;
     }
 
     const days = appController.getDays();
     const today = days[0];
 
+    // Every new search starts with Fahrenheit as the
+    // default display unit.
     toggle.checked = true;
     unit = 'Fahrenheit';
+
 
     // ----------------------------------------------
     // TODAY'S WEATHER DATA
     // ----------------------------------------------
 
-    let temperature = today.getTemperature();
-    let condition = today.getCondition();
-    let feelslike = today.getFeelsLike();
-    let humidity = today.getHumidity();
-    let windspeed = today.getWindspeed();
+    const temperature = today.getTemperature();
+    const condition = today.getCondition();
+    const feelslike = today.getFeelsLike();
+    const humidity = today.getHumidity();
+    const windspeed = today.getWindspeed();
+
 
     // ----------------------------------------------
     // TODAY'S WEATHER CARD
@@ -220,6 +234,7 @@ function DisplayController() {
 
     main.appendChild(todayCard);
 
+
     // ----------------------------------------------
     // FORECAST SECTION
     // ----------------------------------------------
@@ -239,13 +254,24 @@ function DisplayController() {
     const forecastGrid =
       forecastSection.querySelector('#forecast-grid');
 
-    // Render the upcoming forecast days.
-    // The first day is today, so the forecast starts at index 1.
-    for (let i = 1; i < days.length - 5; i++) {
-      const weekDay = i !== 1 ? days[i].getWeekDay() : 'Tomorrow';
 
-      condition = days[i].getCondition();
-      temperature = days[i].getTemperature();
+    // ----------------------------------------------
+    // FORECAST CARDS
+    // ----------------------------------------------
+
+    // The first Day object represents today.
+    // Therefore, start rendering from index 1.
+    //
+    // The loop currently renders the desired number
+    // of upcoming forecast days.
+    for (let i = 1; i < days.length - 5; i++) {
+      // Display "Tomorrow" for the first forecast day.
+      // All subsequent days use their actual weekday.
+      const weekDay =
+        i !== 1 ? days[i].getWeekDay() : 'Tomorrow';
+
+      const condition = days[i].getCondition();
+      const temperature = days[i].getTemperature();
 
       const forecastCard = document.createElement('div');
 
@@ -261,15 +287,101 @@ function DisplayController() {
     }
   }
 
-  // --------------------------------------------------
-  // INITIALIZATION
-  // --------------------------------------------------
 
-  // Create the AppController responsible for storing weather data
+  // ==================================================
+  // EVENT LISTENERS
+  // ==================================================
+
+  function addEventListeners() {
+    // ----------------------------------------------
+    // SEARCH BUTTON
+    // ----------------------------------------------
+
+    // Fetch and display weather information when the
+    // user clicks the Search button.
+    searchButton.addEventListener('click', async () => {
+      // Do nothing if the search field is empty.
+      if (input.value === '') {
+        return;
+      }
+
+      // Show the loader before starting the API request.
+      showLoader();
+
+      try {
+        // Remove the previous weather information.
+        refresh();
+
+        // Fetch weather information for the searched city.
+        await createDataObject(input.value);
+
+        // Convert API data into Day objects.
+        createBackend();
+
+        // Display the newly fetched weather information.
+        renderPage();
+      } catch {
+        // Display the error modal if something goes wrong
+        // while fetching or processing the weather data.
+        errorModal.showModal();
+      } finally {
+        // Always hide the loader regardless of whether
+        // the request succeeds or fails.
+        hideLoader();
+
+        // Clear the search field after the request finishes.
+        input.value = '';
+      }
+    });
+
+
+    // ----------------------------------------------
+    // TEMPERATURE UNIT TOGGLE
+    // ----------------------------------------------
+
+    // Switch between Fahrenheit and Celsius whenever
+    // the user changes the toggle.
+    toggle.addEventListener('change', () => {
+      if (unit === 'Fahrenheit') {
+        unit = 'Celsius';
+      } else {
+        unit = 'Fahrenheit';
+      }
+
+      // Update all temperatures currently displayed.
+      formatTemperature();
+    });
+
+
+    // ----------------------------------------------
+    // ERROR MODAL
+    // ----------------------------------------------
+
+    // Close the error modal and clear the current
+    // weather data when the user clicks OK.
+    closeErrorModalButton.addEventListener('click', () => {
+      refresh();
+      errorModal.close();
+    });
+  }
+
+
+  // ==================================================
+  // INITIALIZATION
+  // ==================================================
+
+  // Create the AppController responsible for managing
+  // all Day objects in the application.
   function init() {
     appController = new AppController();
   }
 
+
+  // ==================================================
+  // PUBLIC METHODS
+  // ==================================================
+
+  // Expose only the functions needed by index.js.
   return {
     init,
     addEventListeners,

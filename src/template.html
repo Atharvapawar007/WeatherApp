@@ -2,17 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
     <title>Weather App</title>
   </head>
 
   <body>
+    <!-- ================================================
+         HEADER
+         Contains the app logo and city search form
+    ================================================= -->
+
     <header>
+      <!-- App Logo -->
       <div class="logo">
         <img src="" alt="" />
         <h1>WeatherApp</h1>
       </div>
 
+      <!-- City Search Form -->
       <form id="search-form">
         <input
           type="text"
@@ -20,30 +32,77 @@
           placeholder="Enter a city"
           required
         />
+
         <button type="button">Search</button>
       </form>
     </header>
+
+    <!-- ================================================
+         TEMPERATURE UNIT TOGGLE
+         Allows the user to switch between Celsius
+         and Fahrenheit.
+
+         Checkbox is checked by default, so Fahrenheit
+         is the initial temperature unit.
+    ================================================= -->
 
     <div class="temperature-toggle">
       <span>°C</span>
 
       <label class="switch">
-        <input type="checkbox" id="temperature-toggle" checked />
+        <input
+          type="checkbox"
+          id="temperature-toggle"
+          checked
+        />
+
         <span class="slider"></span>
       </label>
 
       <span>°F</span>
     </div>
 
+    <!-- ================================================
+         LOADING OVERLAY
+         Displayed while weather data is being fetched
+         from the API.
+    ================================================= -->
+
+    <div id="loader" class="loader-overlay">
+      <!-- Animated Loading Spinner -->
+      <div class="loader"></div>
+
+      <!-- Loading Message -->
+      <p>Loading weather...</p>
+    </div>
+
+    <!-- ================================================
+         MAIN CONTENT
+         Weather information and forecast cards are
+         dynamically inserted here using JavaScript.
+    ================================================= -->
+
     <main></main>
 
-    <!-- ERROR MODAL -->
+    <!-- ================================================
+         ERROR MODAL
+         Displayed when something goes wrong while
+         fetching or processing weather data.
+    ================================================= -->
+
     <dialog id="error-modal">
       <div class="error-modal-content">
         <h2>Something went wrong...</h2>
+
         <p>Please refresh and try again.</p>
 
-        <button id="close-error-modal" type="button">OK</button>
+        <!-- Close Error Modal -->
+        <button
+          id="close-error-modal"
+          type="button"
+        >
+          OK
+        </button>
       </div>
     </dialog>
   </body>

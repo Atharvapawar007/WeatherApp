@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
 /* =========================================================
-   RESET
+   RESET & GLOBAL STYLES
    ========================================================= */
 
 *,
@@ -40,6 +40,7 @@ input {
   font: inherit;
 }
 
+
 /* =========================================================
    SCROLLBAR
    ========================================================= */
@@ -60,6 +61,7 @@ input {
 ::-webkit-scrollbar-thumb:hover {
   background: #5f91ac;
 }
+
 
 /* =========================================================
    HEADER
@@ -82,6 +84,7 @@ header {
 
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
+
 
 /* =========================================================
    LOGO
@@ -106,8 +109,9 @@ header {
   font-weight: 700;
 }
 
+
 /* =========================================================
-   SEARCH
+   SEARCH FORM
    ========================================================= */
 
 #search-form {
@@ -163,6 +167,100 @@ header {
   transform: scale(0.97);
 }
 
+
+/* =========================================================
+   TEMPERATURE UNIT TOGGLE
+   ========================================================= */
+
+.temperature-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  margin: 15px 30px 0 0;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #163b50;
+}
+
+
+/* Toggle switch container */
+
+.switch {
+  position: relative;
+
+  display: inline-block;
+
+  width: 46px;
+  height: 24px;
+}
+
+
+/* Hide the default checkbox */
+
+.switch input {
+  opacity: 0;
+
+  width: 0;
+  height: 0;
+}
+
+
+/* Toggle background */
+
+.slider {
+  position: absolute;
+  inset: 0;
+
+  cursor: pointer;
+
+  background-color: #b8c8d1;
+
+  border-radius: 24px;
+
+  transition: 0.3s;
+}
+
+
+/* Toggle knob */
+
+.slider::before {
+  content: '';
+
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  top: 3px;
+  left: 3px;
+
+  background-color: #ffffff;
+
+  border-radius: 50%;
+
+  transition: 0.3s;
+}
+
+
+/* Toggle background when checked */
+
+.switch input:checked + .slider {
+  background-color: #163b50;
+}
+
+
+/* Move knob when checked */
+
+.switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+
 /* =========================================================
    MAIN CONTENT
    ========================================================= */
@@ -175,6 +273,7 @@ main {
 
   padding: 55px 0 70px;
 }
+
 
 /* =========================================================
    TODAY'S WEATHER
@@ -193,7 +292,8 @@ main {
   box-shadow: 0 8px 25px rgba(38, 75, 94, 0.08);
 }
 
-/* CITY */
+
+/* City name */
 
 #city-name {
   margin-bottom: 30px;
@@ -206,7 +306,8 @@ main {
   color: #163b50;
 }
 
-/* WEATHER INFORMATION */
+
+/* Weather information container */
 
 .weather-info {
   display: flex;
@@ -214,7 +315,10 @@ main {
   align-items: center;
 }
 
-/* TEMPERATURE */
+
+/* =========================================================
+   CURRENT TEMPERATURE
+   ========================================================= */
 
 .temperature {
   text-align: center;
@@ -223,16 +327,22 @@ main {
 #temperature {
   font-size: 52px;
   font-weight: 700;
+
   color: #163b50;
 }
 
 #condition {
   margin-top: 2px;
+
   font-size: 19px;
+
   color: #587080;
 }
 
-/* WEATHER DETAILS */
+
+/* =========================================================
+   WEATHER DETAILS
+   ========================================================= */
 
 .details {
   width: 100%;
@@ -246,13 +356,16 @@ main {
 
   font-size: 16px;
   font-weight: 500;
+
   color: #435d6b;
 }
 
 .details span {
   font-weight: 500;
+
   color: #163b50;
 }
+
 
 /* =========================================================
    FORECAST SECTION
@@ -271,6 +384,7 @@ main {
   color: #163b50;
 }
 
+
 /* =========================================================
    FORECAST GRID
    ========================================================= */
@@ -282,6 +396,7 @@ main {
 
   gap: 18px;
 }
+
 
 /* =========================================================
    FORECAST CARD
@@ -317,7 +432,8 @@ main {
   box-shadow: 0 10px 25px rgba(38, 75, 94, 0.11);
 }
 
-/* DAY */
+
+/* Forecast day */
 
 .forecast-card h3 {
   margin-bottom: 8px;
@@ -328,7 +444,8 @@ main {
   color: #163b50;
 }
 
-/* CONDITION */
+
+/* Forecast condition */
 
 .forecast-condition {
   margin-bottom: 8px;
@@ -338,127 +455,150 @@ main {
   color: #647c89;
 }
 
-/* TEMPERATURE */
 
-.forecast-temp {
+/* Forecast temperature */
+
+.forecast-temperature {
   font-size: 28px;
   font-weight: 700;
 
   color: #163b50;
 }
 
-/* TEMPERATURE UNIT TOGGLE */
 
-.temperature-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-
-  margin: 15px 30px 0 0;
-
-  font-size: 14px;
-  font-weight: 600;
-  color: #163b50;
-}
-
-/* TOGGLE SWITCH */
-
-.switch {
-  position: relative;
-  display: inline-block;
-
-  width: 46px;
-  height: 24px;
-}
-
-/* HIDE DEFAULT CHECKBOX */
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-/* SLIDER */
-
-.slider {
-  position: absolute;
-  inset: 0;
-
-  cursor: pointer;
-
-  background-color: #b8c8d1;
-
-  border-radius: 24px;
-
-  transition: 0.3s;
-}
-
-/* SLIDER KNOB */
-
-.slider::before {
-  content: '';
-
-  position: absolute;
-
-  width: 18px;
-  height: 18px;
-
-  left: 3px;
-  top: 3px;
-
-  background-color: white;
-
-  border-radius: 50%;
-
-  transition: 0.3s;
-}
-
-/* CHECKED STATE */
-
-.switch input:checked + .slider {
-  background-color: #163b50;
-}
-
-/* MOVE KNOB */
-
-.switch input:checked + .slider::before {
-  transform: translateX(22px);
-}
+/* =========================================================
+   ERROR MODAL
+   ========================================================= */
 
 #error-modal {
   width: 400px;
+
   padding: 0;
+
   border: none;
   border-radius: 12px;
+
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
+
+
+/* Dark overlay behind the modal */
 
 #error-modal::backdrop {
   background: rgba(0, 0, 0, 0.5);
 }
 
+
+/* Modal content */
+
 .error-modal-content {
   padding: 30px;
+
   text-align: center;
 }
 
+
+/* Modal heading */
+
 .error-modal-content h2 {
-  margin: 0 0 10px;
+  margin-bottom: 10px;
+
   font-size: 24px;
 }
 
+
+/* Modal message */
+
 .error-modal-content p {
-  margin: 0 0 25px;
+  margin-bottom: 25px;
+
   font-size: 16px;
 }
 
+
+/* Modal close button */
+
 #error-modal button {
   padding: 10px 24px;
+
   border: none;
   border-radius: 6px;
+
+  background-color: #163b50;
+  color: #ffffff;
+
   cursor: pointer;
+
   font-size: 15px;
   font-weight: 600;
+
+  transition: background-color 0.2s ease;
+}
+
+#error-modal button:hover {
+  background-color: #24566f;
+}
+
+
+/* =========================================================
+   LOADING OVERLAY
+   ========================================================= */
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 2000;
+
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.8);
+}
+
+
+/* Show the loader */
+
+.loader-overlay.active {
+  display: flex;
+}
+
+
+/* =========================================================
+   LOADING SPINNER
+   ========================================================= */
+
+.loader {
+  width: 45px;
+  height: 45px;
+
+  border: 5px solid #d9d9d9;
+  border-top-color: #163b50;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+
+/* Loading message */
+
+.loader-overlay p {
+  margin-top: 15px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  color: #163b50;
+}
+
+
+/* Spinner animation */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
